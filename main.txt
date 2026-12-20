@@ -1,3 +1,0 @@
-This is edited in Main branch
-
-This is edited in feature-taxi branch
