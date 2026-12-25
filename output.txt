@@ -1,0 +1,2 @@
+output from branch1
+This is an output from branch2
