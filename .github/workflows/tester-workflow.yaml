@@ -4,8 +4,18 @@ on:
   workflow_dispatch
 
 jobs:
-  hello:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - name: hello-world
-        run: echo "hello-world"
+      - name: testing-echo
+        run: |
+          echo "Printing 1st line"
+          echo "Printing 2nd line"
+    
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy-echo
+        run: |
+          echo "Deploying 1st line"
+          echo "Deploying 2nd line"
