@@ -1,0 +1,123 @@
+
+Index · HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome!!!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #eef0fb;
+    --ink: #1f1b4b;
+    --muted: #5b5791;
+    --orb-a: #b9b4ff;
+    --orb-b: #ffc4d9;
+    --orb-c: #a8e6e0;
+    --orb-opacity: 0.6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15122e;
+      --ink: #f1efff;
+      --muted: #a9a4dd;
+      --orb-a: #4b3fb5;
+      --orb-b: #a1366b;
+      --orb-c: #1d7f86;
+      --orb-opacity: 0.5;
+    }
+  }
+ 
+  * { box-sizing: border-box; margin: 0; }
+ 
+  html, body { height: 100%; }
+ 
+  body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+ 
+  /* Background: three soft shapes drifting very slowly */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: var(--orb-opacity);
+    pointer-events: none;
+    will-change: transform;
+  }
+  .orb-a {
+    width: 46vmax; height: 46vmax;
+    background: var(--orb-a);
+    top: -14vmax; left: -12vmax;
+    animation: drift-a 26s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 38vmax; height: 38vmax;
+    background: var(--orb-b);
+    bottom: -12vmax; right: -8vmax;
+    animation: drift-b 32s ease-in-out infinite alternate;
+  }
+  .orb-c {
+    width: 28vmax; height: 28vmax;
+    background: var(--orb-c);
+    bottom: 8vmax; left: 12vmax;
+    animation: drift-c 38s ease-in-out infinite alternate;
+  }
+ 
+  @keyframes drift-a { to { transform: translate(9vmax, 7vmax) scale(1.08); } }
+  @keyframes drift-b { to { transform: translate(-8vmax, -6vmax) scale(0.94); } }
+  @keyframes drift-c { to { transform: translate(6vmax, -9vmax) scale(1.1); } }
+ 
+  main {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    text-align: center;
+    animation: arrive 1.2s ease-out both;
+  }
+ 
+  h1 {
+    font-size: clamp(3.25rem, 13vw, 9rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+ 
+  p {
+    margin-top: 1.25rem;
+    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+ 
+  @keyframes arrive {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    .orb, main { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+ 
+  <main>
+    <h1>Welcome!!!</h1>
+    <p>did vishnu gave you the URL?</p>
+  </main>
+</body>
+</html>
