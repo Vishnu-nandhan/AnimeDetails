@@ -19,5 +19,5 @@ jobs:
     steps:
       - name: Printing out the statement
         run: |
-          echo "Hello "
-          echo "You're right now in: $APP_DATA"
+          echo "Hello ${{ inputs.name }}"
+          echo "You're right now in: ${{ inputs.environment }}"
