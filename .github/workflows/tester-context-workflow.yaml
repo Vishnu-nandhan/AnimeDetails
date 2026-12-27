@@ -9,3 +9,10 @@ jobs:
         run: |
           echo "The initiater of the workflow is ${{ github.actor }}"
           echo "The repository is ${{ github.repository }}"
+      
+      - name: Printing all the github context variables
+        run: |
+          echo "${{ toJson(github) }}"
+
+# Note that there are many in-built context variables are present and we used just two
+# FOr more details: search github context variables
