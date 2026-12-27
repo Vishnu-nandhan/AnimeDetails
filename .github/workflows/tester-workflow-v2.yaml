@@ -1,14 +1,23 @@
 name: test-workflow
 on:
-  workflow_dispatch
+  workflow_dispatch:
+    inputs:
+      name:
+        description: May I know your name?
+        required: true
+      environment:
+        description: The environment you're gonna work in
+        required: true
+        type: choice
+        options:
+          - dev
+          - pre-prod
+          - prod
 jobs:
   dev:
     runs-on: ubuntu-latest
     steps:
       - name: Printing out the statement
-        env:
-          APP_DATA: "dev"
-          NAME: "vishnu"
         run: |
-          echo "Hello $NAME"
+          echo "Hello "
           echo "You're right now in: $APP_DATA"
