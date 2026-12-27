@@ -18,4 +18,4 @@ jobs:
     steps:
       - name: to
         run: |
-          echo "The version is "${{ needs.job-1.outputs.declared_version }}"
+          echo "The version is ${{ needs.job-1.outputs.declared_version }}"
