@@ -1,0 +1,14 @@
+name: Outputs within job
+on:
+  workflow_dispatch
+jobs:
+  output-within-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: from
+        id: from-id
+        run: |
+          echo "version=1.0.0" >> $GITHUB_OUTPUTS
+        
+      - name: to
+        run: echo "The current version is ${{ steps.from-id.outputs.version }}"
