@@ -5,9 +5,10 @@ jobs:
   dev:
     runs-on: ubuntu-latest
     steps:
-      env:
-        APP_DATA: "dev"
-        NAME: "vishnu"
-      run: |
-        echo "Hello $NAME"
-        echo "You're right now in: $APP_DATA"
+      - name: Printing out the statement
+        env:
+          APP_DATA: "dev"
+          NAME: "vishnu"
+        run: |
+          echo "Hello $NAME"
+          echo "You're right now in: $APP_DATA"
