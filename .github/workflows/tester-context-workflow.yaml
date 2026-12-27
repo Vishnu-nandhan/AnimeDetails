@@ -6,6 +6,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checking the Github in-built context
-          run: |
-            echo "The initiater of the workflow is ${{ github.actor }}"
-            echo "The repository is ${{ github.repository }}"
+        run: |
+          echo "The initiater of the workflow is ${{ github.actor }}"
+          echo "The repository is ${{ github.repository }}"
