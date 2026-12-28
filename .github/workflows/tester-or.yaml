@@ -1,0 +1,17 @@
+name: testing or conditions
+on: 
+  workflow_dispatch:
+    branches:
+      - master
+    inputs:
+      name: 
+        description: Enter your name
+        required: true
+jobs:
+  testing-or:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Initiate the workflow on a condition
+        if: ${{ inputs.name }} == Vishnu-nandhan || ${{ inputs.name }} == Dharshini
+        runs: |
+          echo "This is being initiated by ${{ github.actor }}"
