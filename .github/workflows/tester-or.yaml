@@ -13,5 +13,5 @@ jobs:
     steps:
       - name: Initiate the workflow on a condition
         if: ${{ inputs.name }} == Vishnu-nandhan || ${{ inputs.name }} == Dharshini
-        runs: |
+        run: |
           echo "This is being initiated by ${{ github.actor }}"
