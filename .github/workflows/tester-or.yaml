@@ -12,6 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Initiate the workflow on a condition
-        if: ${{ inputs.name }} == Vishnu-nandhan || ${{ inputs.name }} == Dharshini
+        if: inputs.name == 'Vishnu-nandhan' || inputs.name == 'Dharshini'
         run: |
           echo "This is being initiated by ${{ github.actor }}"
