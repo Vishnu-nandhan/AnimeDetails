@@ -1,0 +1,18 @@
+name: If-block
+on:
+  workflow_dispatch:
+    branches:
+      - master
+jobs:
+  if-tester:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running the if statement
+        if: ${{ github.ref_name == 'main' }}
+        run: |
+          echo "I'm running this in ${{ github.ref_name }}"
+          echo "The initiater of this workflow is ${{ github.actor }}"
+
+      - name: Running a statement without conditions
+        run: |
+          echo "I'm printing without a condition"
