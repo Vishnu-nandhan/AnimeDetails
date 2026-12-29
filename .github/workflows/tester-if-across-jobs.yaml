@@ -1,8 +1,6 @@
 name: If-across-jobs
 on:
-  push:
-    branches:
-      - master
+  push
 jobs:
   tester:
     runs-on: ubuntu-latest
