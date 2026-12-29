@@ -1,0 +1,21 @@
+name: If-across-jobs
+on:
+  push:
+    branches:
+      - master
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Testing the code
+        run: |
+          echo "Testing the code."
+
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref_name == 'master'
+    steps:
+      - name: Deploying the code
+        run: |
+          echo "Deploying the code"
