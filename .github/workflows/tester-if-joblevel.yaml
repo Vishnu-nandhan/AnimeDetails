@@ -1,0 +1,21 @@
+name: If-on-jobs
+on:
+  pull:
+    branches:
+      - master
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - name: Testing the code
+        run: |
+          echo "This code is tested and pushed by ${{ github.actor }}"
+
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    steps:
+      - name: Deploying the code
+        run: |
+          echo "This code has been deployed by ${{ github.actor }}"
