@@ -1,6 +1,6 @@
 name: static-website
 on:
-  push
+  workflow_dispatch
 jobs:
   deploy:
     runs-on: ubuntu-latest
