@@ -17,7 +17,7 @@ jobs:
   
   deploying:
     runs-on: ubuntu-latest
-    if: github.event_name == "push" && github.ref_name == "master"
+    if: github.event_name == 'push' && github.ref_name == 'master'
     steps:
       - name: Deploying
         run: echo "Deploying"
