@@ -1,0 +1,45 @@
+name: if-with-conditions
+on:
+  push:
+    branches:
+      - master
+      - develop
+      - feature-**
+
+jobs:
+  feature-push:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref_name,'feature') && github.event_name == 'push'
+    steps:
+      - name: Testing Static code
+        run: echo "Code has been tested and successful"
+    
+  develop-push:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'develop' && github.event_name == 'push'
+    steps:
+      - name: Pushed to develop
+        run: echo "The code has been pushed to develop and it's completed"
+
+  deploying-app:
+    runs-on: ubuntu-latest
+    if: github.ref_name == 'master' && github.event_name == 'push'
+    steps:
+      - name: Code has been deployed
+        run: echo "The code has been deployed successfully"
+
+  success_notification:
+    needs: ['feature-push','develop-push','deploying-app']
+    if: always() && !failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Success notified
+        run: echo "Successfully informed to the team"
+
+  failure_notification:
+    needs: ['feature-push','develop-push','deploying-app']
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Failed notified
+        run: echo "Failed!!!"
