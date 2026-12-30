@@ -8,7 +8,7 @@ on:
 
 jobs:
   feature-push:
-    runs-on: ubuntu
+    runs-on: ubuntu-latest
     if: startsWith(github.ref_name,'feature') && github.event_name == 'push'
     steps:
       - name: Testing Static code
