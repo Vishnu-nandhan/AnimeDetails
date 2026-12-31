@@ -1,0 +1,21 @@
+name: Reusable workflow
+on:
+  workflow_call:
+    inputs:
+      name:
+        description: "The name of the workflow initiator"
+        required: true
+        type: string
+
+      compute:
+        description: "The name of the runner and it's version"
+        required: true
+        type: string
+        default: "ubuntu-latest"
+
+jobs:
+  reusing:
+    runs-on: ${{ inputs.compute }}
+    steps:
+      - name: Testing it out!
+        run: echo "Hello ${{ inputs.name }}! This is successful!!"

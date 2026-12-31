@@ -1,0 +1,8 @@
+name: Calling Reusable workflow
+on: push
+jobs:
+  calling-reusable:
+    uses: ./.github/workflows/tester-reusable.yaml
+    with:
+      name: "Vishnu"
+      compute: "ubuntu-latest"
