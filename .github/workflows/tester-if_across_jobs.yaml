@@ -2,7 +2,7 @@ name: if-condition-across-jobs
 on:
   push:
     branches:
-      master
+    - master
     paths:
      - '.github/workflows/tester-if_across_jobs.yaml'
   pull_request:
