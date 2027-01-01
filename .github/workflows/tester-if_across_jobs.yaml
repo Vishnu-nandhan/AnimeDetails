@@ -15,7 +15,7 @@ jobs:
     if: github.event_name == 'pull_request'
     steps:
       - name: Testing
-        run: echo "Testing"
+        run: echo "Testing the code"
   
   deploying:
     runs-on: ubuntu-latest
