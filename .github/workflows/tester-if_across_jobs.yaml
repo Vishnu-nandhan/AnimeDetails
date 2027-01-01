@@ -22,4 +22,4 @@ jobs:
     if: github.event_name == 'push' && github.ref_name == 'master'
     steps:
       - name: Deploying
-        run: echo "Deploying"
+        run: echo "Deploying the code"
